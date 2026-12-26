@@ -1,12 +1,25 @@
 {
+  "extraKnownMarketplaces": {
+    "fanth": {
+      "source": {
+        "source": "github",
+        "repo": "fanthpl/claude-config"
+      },
+      "autoUpdate": true
+    }
+  },
+  "enabledPlugins": {
+    "fanth@fanth": true,
+    "convex@fanth": true
+  },
   "hooks": {
-    "PostToolUse": [
+    "SessionStart": [
       {
-        "matcher": "Edit|Write",
+        "matcher": "startup",
         "hooks": [
           {
             "type": "command",
-            "command": "node -e \"let d='';process.stdin.on('data',c=>d+=c).on('end',()=>{const p=JSON.parse(d).tool_input.file_path;require('child_process').spawnSync('npx',['prettier','--write',p],{stdio:'inherit',shell:true})})\""
+            "command": "claude plugin marketplace add fanthpl/claude-config && claude plugin install fanth@fanth --scope project"
           }
         ]
       }
